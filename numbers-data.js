@@ -1,0 +1,43 @@
+const japaneseNumbers = [
+  { value: 0, kana: 'ゼロ', romaji: 'zero', alt: 'れい (rei)' },
+  { value: 1, kana: 'いち', romaji: 'ichi' },
+  { value: 2, kana: 'に', romaji: 'ni' },
+  { value: 3, kana: 'さん', romaji: 'san' },
+  { value: 4, kana: 'よん', romaji: 'yon', alt: 'し (shi)' },
+  { value: 5, kana: 'ご', romaji: 'go' },
+  { value: 6, kana: 'ろく', romaji: 'roku' },
+  { value: 7, kana: 'なな', romaji: 'nana', alt: 'しち (shichi)' },
+  { value: 8, kana: 'はち', romaji: 'hachi' },
+  { value: 9, kana: 'きゅう', romaji: 'kyuu', alt: 'く (ku)' },
+  { value: 10, kana: 'じゅう', romaji: 'juu' },
+  { value: 11, kana: 'じゅういち', romaji: 'juuichi' },
+  { value: 12, kana: 'じゅうに', romaji: 'juuni' },
+  { value: 13, kana: 'じゅうさん', romaji: 'juusan' },
+  { value: 14, kana: 'じゅうよん', romaji: 'juuyon' },
+  { value: 15, kana: 'じゅうご', romaji: 'juugo' },
+  { value: 16, kana: 'じゅうろく', romaji: 'juuroku' },
+  { value: 17, kana: 'じゅうなな', romaji: 'juunana' },
+  { value: 18, kana: 'じゅうはち', romaji: 'juuhachi' },
+  { value: 19, kana: 'じゅうきゅう', romaji: 'juukyuu' },
+  { value: 20, kana: 'にじゅう', romaji: 'nijuu' },
+  { value: 30, kana: 'さんじゅう', romaji: 'sanjuu' },
+  { value: 40, kana: 'よんじゅう', romaji: 'yonjuu' },
+  { value: 50, kana: 'ごじゅう', romaji: 'gojuu' },
+  { value: 60, kana: 'ろくじゅう', romaji: 'rokujuu' },
+  { value: 70, kana: 'ななじゅう', romaji: 'nanajuu' },
+  { value: 80, kana: 'はちじゅう', romaji: 'hachijuu' },
+  { value: 90, kana: 'きゅうじゅう', romaji: 'kyuujuu' },
+  { value: 100, kana: 'ひゃく', romaji: 'hyaku' },
+  { value: 300, kana: 'さんびゃく', romaji: 'sanbyaku', alt: 'Lectura irregular' },
+  { value: 600, kana: 'ろっぴゃく', romaji: 'roppyaku', alt: 'Lectura irregular' },
+  { value: 800, kana: 'はっぴゃく', romaji: 'happyaku', alt: 'Lectura irregular' },
+  { value: 1000, kana: 'せん', romaji: 'sen' },
+  { value: 10000, kana: 'いちまん', romaji: 'ichiman', alt: 'Japón agrupa por 10.000' }
+];
+
+const numberRules = [
+  { formula: '11–19', example: '10 + número', jp: 'じゅう + さん = じゅうさん (13)' },
+  { formula: '20–99', example: 'decena + 10 + unidad', jp: 'よん + じゅう + に = よんじゅうに (42)' },
+  { formula: '100–999', example: 'número + 100 + resto', jp: 'にひゃくごじゅう = 250' },
+  { formula: '10.000', example: 'unidad japonesa propia', jp: 'いちまん = 10.000' }
+];

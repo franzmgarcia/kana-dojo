@@ -1,0 +1,7 @@
+{
+  "name": "kana-dojo",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
