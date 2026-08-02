@@ -33,7 +33,7 @@ test('la interfaz conserva los controles del vocabulario completo', () => {
 
 test('la portada expone solo las tres rutas principales y anida sus accesos', () => {
   ['writing', 'vocabulary', 'grammar'].forEach(menu => assert.match(html, new RegExp(`data-menu="${menu}"`)));
-  ['start-study', 'start-quiz', 'start-lesson-vocabulary', 'start-lesson-vocabulary-quiz', 'start-lesson-grammar', 'start-lesson-grammar-quiz'].forEach(id =>
+  ['start-study', 'start-quiz', 'start-lesson-vocabulary', 'start-lesson-vocabulary-quiz', 'start-lesson-2-vocabulary', 'start-lesson-2-vocabulary-quiz', 'start-lesson-grammar', 'start-lesson-grammar-quiz'].forEach(id =>
     assert.match(html, new RegExp(`id="${id}"`))
   );
   assert.doesNotMatch(html, /id="numbers-(?:study|quiz|results)"|id="start-numbers"|numbers-data\.js/);

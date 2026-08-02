@@ -7,9 +7,9 @@ El contenido didáctico de la lección vive en `lesson-data.js`; `app.js` conser
 lógica de interfaz, navegación y evaluación. Cada tema ofrece explicación,
 ejemplos comentados, errores frecuentes y una práctica de recuperación.
 
-El vocabulario completo de la Sección 1 está centralizado en
-`lesson-vocabulary.js`. Se presenta como un único listado consultable y su test
-pregunta todos los términos, sin el límite de diez del test de conceptos.
+El vocabulario completo de cada lección está centralizado en
+`lesson-vocabulary.js`. Cada lección se presenta como un listado consultable y
+su test pregunta todos sus términos, sin el límite de diez del test de conceptos.
 
 Los números forman parte del vocabulario de la Lección 1; no existe una ruta
 independiente para ellos.
@@ -45,3 +45,5 @@ Para entender o extender el proyecto:
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): pantallas, estado y flujos.
 - [`docs/CONTENT_MODELS.md`](docs/CONTENT_MODELS.md): contratos de los datos.
 - [`docs/TESTING.md`](docs/TESTING.md): estrategia y criterios de aceptación.
+- [`sources/README.md`](sources/README.md): organización de las páginas fuente
+  que se conservan únicamente en local.

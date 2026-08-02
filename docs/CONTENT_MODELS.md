@@ -46,7 +46,17 @@ frecuentes y una práctica completa.
 
 ## Vocabulario de sección
 
-La interfaz consume `lessonSectionVocabulary`, un listado único de objetos:
+La interfaz consume `lessonVocabularyByLesson`, un objeto indexado por número
+de lección. Cada valor es un listado de objetos:
+
+```js
+const lessonVocabularyByLesson = {
+  1: [{ jp: 'がくせい', reading: 'gakusei', es: 'estudiante' }],
+  2: [{ jp: 'これ', reading: 'kore', es: 'esto; este objeto' }]
+};
+```
+
+Cada término tiene este contrato:
 
 ```js
 {
@@ -64,8 +74,8 @@ Requisitos:
 - toda entrada añadida aparecerá automáticamente en el listado y en el test;
 - el total no debe codificarse manualmente en HTML o JavaScript.
 
-Aunque el archivo pueda agrupar términos internamente para facilitar la edición,
-la interfaz y el examen los tratan como vocabulario único de toda la sección.
+La unicidad de `jp` se exige dentro de cada lección. La interfaz y el examen
+tratan cada listado como una unidad independiente.
 
 ## Funciones puras
 

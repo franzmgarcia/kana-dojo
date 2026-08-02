@@ -57,10 +57,17 @@ let quizMode = 'all';
 let japaneseVoice = null;
 let lessonQuestions = [], lessonIndex = 0, lessonCorrect = 0, lessonAnswered = false, lessonQuizMode = 'concepts';
 let lessonStudyMode = 'vocabulary';
+let activeLesson = 1;
 const exploredLesson = new Set();
 let lessonFilter = 'Todos';
 
-$('#menu-vocabulary-total').textContent = lessonSectionVocabulary.length;
+Object.entries(lessonVocabularyByLesson).forEach(([lesson, vocabulary]) => {
+  $(`#menu-vocabulary-total-${lesson}`).textContent = vocabulary.length;
+});
+
+function currentVocabulary() {
+  return lessonVocabularyByLesson[activeLesson] || [];
+}
 
 function loadJapaneseVoice() {
   if (!('speechSynthesis' in window)) return;
@@ -240,11 +247,12 @@ function renderLessonConcepts() {
 }
 
 function renderSectionVocabulary(query = '') {
+  const vocabulary = currentVocabulary();
   const normalized = query.trim().toLowerCase();
-  const visible = lessonSectionVocabulary.filter(word =>
+  const visible = vocabulary.filter(word =>
     `${word.jp} ${word.reading} ${word.es}`.toLowerCase().includes(normalized)
   );
-  $('#vocabulary-total').textContent = lessonSectionVocabulary.length;
+  $('#vocabulary-total').textContent = vocabulary.length;
   $('#section-vocabulary-grid').innerHTML = visible.map(word => `
     <button class="vocabulary-card" type="button" data-speak="${word.jp.split('／')[0]}" aria-label="Escuchar ${word.jp}">
       <b lang="ja">${word.jp}</b>
@@ -296,23 +304,34 @@ document.querySelectorAll('.lesson-filter button').forEach(button => button.addE
   renderLessonConcepts();
 }));
 
-function startLessonStudy(mode = lessonStudyMode) {
+function startLessonStudy(mode = lessonStudyMode, lesson = activeLesson) {
+  const lessonChanged = lesson !== activeLesson;
   lessonStudyMode = mode;
+  activeLesson = lesson;
   const vocabularyMode = mode === 'vocabulary';
   $('#vocabulary-study-section').hidden = !vocabularyMode;
   $('#grammar-study-section').hidden = vocabularyMode;
+  $('#lesson-study-number').textContent = `LECCIÓN ${activeLesson}`;
   $('#lesson-study-title').textContent = vocabularyMode ? 'VOCABULARIO' : 'GRAMÁTICA';
-  $('#lesson-hero-kicker').textContent = vocabularyMode ? 'VOCABULARIO · LECCIÓN 1' : 'GRAMÁTICA · LECCIÓN 1';
-  $('#lesson-hero-title').innerHTML = vocabularyMode ? 'Tus primeras<br />palabras.' : 'La base para<br />presentarte.';
+  $('#lesson-hero-kicker').textContent = `${vocabularyMode ? 'VOCABULARIO' : 'GRAMÁTICA'} · LECCIÓN ${activeLesson}`;
+  $('#lesson-hero-title').innerHTML = vocabularyMode
+    ? (activeLesson === 1 ? 'Tus primeras<br />palabras.' : 'Objetos, lugares<br />y precios.')
+    : 'La base para<br />presentarte.';
   $('#lesson-hero-copy').textContent = vocabularyMode
     ? 'Estudia la lista completa, busca cualquier término y escucha su pronunciación antes de practicar.'
     : 'Repasa cada concepto con explicaciones, ejemplos y ejercicios breves antes de practicar.';
-  if (vocabularyMode) renderSectionVocabulary($('#vocabulary-search').value);
-  else renderLessonConcepts();
+  if (vocabularyMode) {
+    if (lessonChanged) $('#vocabulary-search').value = '';
+    $('#section-vocabulary-content').hidden = false;
+    $('#toggle-vocabulary').setAttribute('aria-expanded', 'true');
+    $('#toggle-vocabulary').innerHTML = 'Ocultar vocabulario <span>↑</span>';
+    renderSectionVocabulary($('#vocabulary-search').value);
+  } else renderLessonConcepts();
   show('lesson-study');
 }
 
 function startLessonQuiz() {
+  activeLesson = 1;
   lessonQuizMode = 'concepts';
   lessonQuestions = shuffled(lessonQuestionBank).slice(0, 10);
   lessonIndex = 0;
@@ -322,10 +341,11 @@ function startLessonQuiz() {
 }
 
 function buildVocabularyQuestions() {
-  return LearningUtils.buildVocabularyQuestions(lessonSectionVocabulary);
+  return LearningUtils.buildVocabularyQuestions(currentVocabulary());
 }
 
-function startLessonVocabularyQuiz() {
+function startLessonVocabularyQuiz(lesson = activeLesson) {
+  activeLesson = lesson;
   lessonQuizMode = 'vocabulary';
   lessonQuestions = buildVocabularyQuestions();
   lessonIndex = 0;
@@ -337,6 +357,7 @@ function startLessonVocabularyQuiz() {
 function renderLessonQuestion() {
   const question = lessonQuestions[lessonIndex];
   lessonAnswered = false;
+  $('#lesson-quiz-number').textContent = `LECCIÓN ${activeLesson}`;
   $('#lesson-topic').textContent = question.topic;
   $('#lesson-round').textContent = `${lessonIndex + 1} / ${lessonQuestions.length}`;
   $('#lesson-score').textContent = `${lessonCorrect} / ${lessonQuestions.length}`;
@@ -371,6 +392,8 @@ function answerLessonQuestion(event) {
 function finishLessonQuiz() {
   $('#lesson-final-score').textContent = lessonCorrect;
   $('#lesson-final-total').textContent = lessonQuestions.length;
+  $('#lesson-result-section').textContent = `LECCIÓN ${activeLesson} COMPLETADA`;
+  $('#lesson-result-seal').textContent = activeLesson === 1 ? '一' : '二';
   const rate = lessonCorrect / lessonQuestions.length;
   $('#lesson-result-heading').textContent = rate >= .8 ? '¡Sección dominada!' : rate >= .5 ? '¡Buena base!' : 'Vamos a repasarlo';
   $('#lesson-result-copy').textContent = lessonQuizMode === 'vocabulary'
@@ -388,14 +411,16 @@ $('#toggle-vocabulary').addEventListener('click', event => {
   if (opening) renderSectionVocabulary($('#vocabulary-search').value);
 });
 $('#vocabulary-search').addEventListener('input', event => renderSectionVocabulary(event.target.value));
-$('#study-all-vocabulary').addEventListener('click', startLessonVocabularyQuiz);
-$('#start-lesson-vocabulary').addEventListener('click', () => startLessonStudy('vocabulary'));
-$('#start-lesson-vocabulary-quiz').addEventListener('click', startLessonVocabularyQuiz);
-$('#start-lesson-grammar').addEventListener('click', () => startLessonStudy('grammar'));
+$('#study-all-vocabulary').addEventListener('click', () => startLessonVocabularyQuiz(activeLesson));
+$('#start-lesson-vocabulary').addEventListener('click', () => startLessonStudy('vocabulary', 1));
+$('#start-lesson-vocabulary-quiz').addEventListener('click', () => startLessonVocabularyQuiz(1));
+$('#start-lesson-2-vocabulary').addEventListener('click', () => startLessonStudy('vocabulary', 2));
+$('#start-lesson-2-vocabulary-quiz').addEventListener('click', () => startLessonVocabularyQuiz(2));
+$('#start-lesson-grammar').addEventListener('click', () => startLessonStudy('grammar', 1));
 $('#start-lesson-grammar-quiz').addEventListener('click', startLessonQuiz);
 $('#lesson-active-quiz').addEventListener('click', () => lessonStudyMode === 'vocabulary' ? startLessonVocabularyQuiz() : startLessonQuiz());
 $('#lesson-to-quiz-bottom').addEventListener('click', startLessonQuiz);
-$('#lesson-quiz-back').addEventListener('click', () => startLessonStudy(lessonQuizMode === 'vocabulary' ? 'vocabulary' : 'grammar'));
+$('#lesson-quiz-back').addEventListener('click', () => startLessonStudy(lessonQuizMode === 'vocabulary' ? 'vocabulary' : 'grammar', activeLesson));
 $('#lesson-next').addEventListener('click', () => {
   if (!lessonAnswered) return;
   lessonIndex++;
@@ -403,4 +428,4 @@ $('#lesson-next').addEventListener('click', () => {
   else renderLessonQuestion();
 });
 $('#retry-lesson').addEventListener('click', () => lessonQuizMode === 'vocabulary' ? startLessonVocabularyQuiz() : startLessonQuiz());
-$('#review-lesson').addEventListener('click', () => startLessonStudy(lessonQuizMode === 'vocabulary' ? 'vocabulary' : 'grammar'));
+$('#review-lesson').addEventListener('click', () => startLessonStudy(lessonQuizMode === 'vocabulary' ? 'vocabulary' : 'grammar', activeLesson));

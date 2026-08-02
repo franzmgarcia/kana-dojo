@@ -1,0 +1,14 @@
+{
+  "sourceFile": "local-reference.pdf",
+  "pageNumbering": "Número de página del archivo PDF, empezando en 1",
+  "lessons": {
+    "1": {
+      "vocabulary": [40, 43, 46, 47, 48, 63],
+      "grammar": [40, 43, 46, 47, 48, 63]
+    },
+    "2": {
+      "vocabulary": [66, 67, 75, 89],
+      "grammar": []
+    }
+  }
+}

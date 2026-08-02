@@ -23,7 +23,10 @@ No es necesario ejecutar `npm install`: los tests usan `node:test`.
 - `app.js`: estado de interfaz, eventos, renderizado y navegación.
 - `learning-utils.js`: funciones puras para construir y mezclar preguntas.
 - `lesson-data.js`: conceptos y banco de preguntas de la lección.
-- `lesson-vocabulary.js`: vocabulario completo de la Sección 1.
+- `lesson-vocabulary.js`: vocabulario completo organizado por lección.
+- `sources/manifest.json`: páginas utilizadas por cada sección.
+- `sources/private/`: páginas fuente locales; está excluida de Git y no debe
+  publicarse.
 - `test/`: pruebas de datos, preguntas y contrato de interfaz.
 
 ## Reglas de implementación
@@ -41,6 +44,8 @@ No es necesario ejecutar `npm install`: los tests usan `node:test`.
    el ancho. Usa `minmax(0, 1fr)` y `min-width: 0`.
 10. Los inputs móviles deben conservar un tamaño de al menos 16 px para evitar
     el zoom automático de Safari.
+11. Al incorporar contenido desde una fuente local, registra sus páginas en
+    `sources/manifest.json` y conserva las copias solo en `sources/private/`.
 
 ## Antes de terminar un cambio
 

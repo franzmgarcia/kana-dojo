@@ -30,6 +30,11 @@ Protege acuerdos entre HTML, CSS y JavaScript:
 - controles indispensables;
 - reglas responsive para iPhone.
 
+### `test/navigation.test.js`
+
+Protege la jerarquía de los tres menús, su estado inicial, la correspondencia
+entre controles y paneles, y las rutas de estudio y desafío por lección.
+
 ## Qué probar al añadir funcionalidad
 
 | Cambio | Prueba mínima |

@@ -73,14 +73,18 @@
             </button>
             <div id="vocabulary-menu-panel" class="menu-panel" hidden>
               <article class="lesson-menu-card">
-                <div><span class="lesson-kicker">LECCIÓN 1</span><b>Vocabulario inicial</b><small><span id="menu-vocabulary-total">0</span> términos, incluidos los números</small></div>
+                <div><span class="lesson-kicker">LECCIÓN 1</span><b>Vocabulario inicial</b><small><span id="menu-vocabulary-total-1">0</span> términos, incluidos los números</small></div>
                 <div class="lesson-menu-actions">
                   <button id="start-lesson-vocabulary" type="button">Estudiar <span>→</span></button>
                   <button id="start-lesson-vocabulary-quiz" type="button">Desafío</button>
                 </div>
               </article>
-              <article class="lesson-menu-card unavailable" aria-disabled="true">
-                <div><span class="lesson-kicker">LECCIÓN 2</span><b>Próximamente</b></div>
+              <article class="lesson-menu-card">
+                <div><span class="lesson-kicker">LECCIÓN 2</span><b>Objetos y lugares</b><small><span id="menu-vocabulary-total-2">0</span> términos, incluidos precios y expresiones de clase</small></div>
+                <div class="lesson-menu-actions">
+                  <button id="start-lesson-2-vocabulary" type="button">Estudiar <span>→</span></button>
+                  <button id="start-lesson-2-vocabulary-quiz" type="button">Desafío</button>
+                </div>
               </article>
             </div>
           </article>
@@ -170,7 +174,7 @@
       <section id="lesson-study" class="screen lesson-screen">
         <nav class="session-nav">
           <button class="back-button" aria-label="Volver al inicio">←</button>
-          <div><span class="mode-title">LECCIÓN 1</span><strong id="lesson-study-title">VOCABULARIO</strong></div>
+          <div><span id="lesson-study-number" class="mode-title">LECCIÓN 1</span><strong id="lesson-study-title">VOCABULARIO</strong></div>
           <button id="lesson-active-quiz" class="nav-cta" type="button">Ir al desafío <span>→</span></button>
         </nav>
         <header class="lesson-hero">
@@ -225,7 +229,7 @@
       <section id="lesson-quiz" class="screen practice-screen">
         <nav class="session-nav">
           <button id="lesson-quiz-back" class="back-button" aria-label="Volver a estudiar la lección">←</button>
-          <div><span class="mode-title">LECCIÓN 1</span><strong>PRÁCTICA</strong></div>
+          <div><span id="lesson-quiz-number" class="mode-title">LECCIÓN 1</span><strong>PRÁCTICA</strong></div>
           <div class="score-box"><span>ACIERTOS</span><b id="lesson-score">0 / 10</b></div>
         </nav>
         <div class="progress-wrap">
@@ -241,8 +245,8 @@
       </section>
 
       <section id="lesson-results" class="screen results-screen">
-        <div class="results-seal">一</div>
-        <p class="eyebrow">SECCIÓN 1 COMPLETADA</p>
+        <div id="lesson-result-seal" class="results-seal">一</div>
+        <p id="lesson-result-section" class="eyebrow">LECCIÓN 1 COMPLETADA</p>
         <h2 id="lesson-result-heading">¡Buen trabajo!</h2>
         <p id="lesson-result-copy">Ya tienes una base sólida para presentarte en japonés.</p>
         <div class="result-score"><span>RESPUESTAS CORRECTAS</span><b id="lesson-final-score">8</b><small>/ <span id="lesson-final-total">10</span></small></div>

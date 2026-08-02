@@ -41,8 +41,9 @@ el desafío. Kanji aparece como próxima ampliación, sin alterar los flujos kan
 
 ### Vocabulario
 
-Cada lección ofrece estudio y desafío. La Lección 1 consume
-`lesson-vocabulary.js`, incluidos sus números, y el test pregunta cada término.
+Cada lección ofrece estudio y desafío. `lesson-vocabulary.js` expone los
+listados por número de lección; `activeLesson` selecciona el listado que se
+muestra y examina. El test pregunta cada término de la lección activa.
 
 ### Gramática
 
@@ -55,8 +56,14 @@ El estado vive en variables de módulo global dentro de `app.js`. Cada dominio
 tiene su propio índice, puntuación y bandera de respuesta:
 
 - kana: `quizIndex`, `score`, `lives`, `locked`;
-- lección: `lessonIndex`, `lessonCorrect`, `lessonAnswered`, `lessonQuizMode` y
-  `lessonStudyMode`.
+- lección: `activeLesson`, `lessonIndex`, `lessonCorrect`, `lessonAnswered`,
+  `lessonQuizMode` y `lessonStudyMode`.
+
+## Fuentes locales
+
+`sources/manifest.json` registra las páginas usadas para cada lección. Las
+copias de esas páginas viven en `sources/private/`, fuera del control de
+versiones, para evitar publicar el material de referencia.
 
 No hay persistencia entre recargas. Si se añade `localStorage`, debe ser
 progresivo: la aplicación debe seguir funcionando cuando no esté disponible.
