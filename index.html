@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f3eee4" />
-    <title>Kana Dojo — Hiragana y Katakana</title>
+    <title>Kana Dojo — Aprende japonés</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Noto+Sans+JP:wght@400;500;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -24,52 +24,87 @@
       <section id="home" class="screen active">
         <div class="hero-copy">
           <p class="eyebrow">日本語を学ぼう <span>·</span> APRENDE JAPONÉS</p>
-          <h1>Domina los<br /><em>kana</em>, trazo<br />a trazo.</h1>
-          <p class="intro">Estudia cada carácter a tu ritmo y pon a prueba tu memoria en rondas rápidas.</p>
+          <h1>Tu japonés,<br /><em>paso a paso.</em></h1>
+          <p class="intro">Elige qué quieres practicar hoy. Cada ruta reúne el estudio y sus desafíos en un mismo lugar.</p>
         </div>
 
-        <div class="choice-panel">
-          <p class="step-label">01 — ELIGE TU SILABARIO</p>
-          <div class="script-options" role="radiogroup" aria-label="Silabario">
-            <button class="script-card selected" data-script="hiragana" role="radio" aria-checked="true">
-              <span class="selection-dot"></span>
-              <span class="sample">あ</span>
-              <span class="script-name">Hiragana <small>ひらがな</small></span>
-              <span class="script-desc">Palabras japonesas y gramática</span>
+        <div class="main-menus" aria-label="Rutas de aprendizaje">
+          <article class="main-menu" data-menu="writing">
+            <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="writing-menu-panel">
+              <span class="menu-number">01</span>
+              <span><b>Escritura</b><small>Hiragana, katakana y kanji</small></span>
+              <span class="menu-symbol" aria-hidden="true">あ</span>
+              <span class="menu-chevron" aria-hidden="true">↓</span>
             </button>
-            <button class="script-card" data-script="katakana" role="radio" aria-checked="false">
-              <span class="selection-dot"></span>
-              <span class="sample">ア</span>
-              <span class="script-name">Katakana <small>カタカナ</small></span>
-              <span class="script-desc">Nombres y palabras extranjeras</span>
-            </button>
-          </div>
-          <button id="start-numbers" class="numbers-entry" type="button">
-            <span class="numbers-symbol">一二三</span>
-            <span><b>Números japoneses</b><small>Del cero a 10.000 · reglas, tarjetas y test</small></span>
-            <span class="arrow">→</span>
-          </button>
-          <p class="step-label second">02 — ELIGE CÓMO EMPEZAR</p>
-          <div class="action-grid">
-            <button id="start-study" class="primary-action">
-              <span class="action-icon">読</span>
-              <span><b>Estudiar primero</b><small>Recorre el silabario completo</small></span>
-              <span class="arrow">→</span>
-            </button>
-            <button id="start-quiz" class="secondary-action">
-              <span class="action-icon">試</span>
-              <span><b>Ir al desafío</b><small>¿Ya te los sabes?</small></span>
-              <span class="arrow">→</span>
-            </button>
-          </div>
-          <div class="lesson-entry">
-            <div>
-              <span class="lesson-kicker">LECCIÓN 1</span>
-              <b>Gramática y conversación</b>
-              <small>Conceptos, vocabulario y práctica</small>
+            <div id="writing-menu-panel" class="menu-panel" hidden>
+              <p class="step-label">ELIGE UN SISTEMA DE ESCRITURA</p>
+              <div class="script-options" role="radiogroup" aria-label="Sistema de escritura">
+                <button class="script-card selected" data-script="hiragana" role="radio" aria-checked="true">
+                  <span class="selection-dot"></span><span class="sample">あ</span>
+                  <span class="script-name">Hiragana <small>ひらがな</small></span>
+                </button>
+                <button class="script-card" data-script="katakana" role="radio" aria-checked="false">
+                  <span class="selection-dot"></span><span class="sample">ア</span>
+                  <span class="script-name">Katakana <small>カタカナ</small></span>
+                </button>
+                <button class="script-card coming-soon" type="button" disabled aria-disabled="true">
+                  <span class="sample">漢</span><span class="script-name">Kanji <small>漢字</small></span>
+                  <span class="coming-label">PRÓXIMAMENTE</span>
+                </button>
+              </div>
+              <p class="step-label second">ELIGE CÓMO EMPEZAR</p>
+              <div class="action-grid">
+                <button id="start-study" class="primary-action">
+                  <span class="action-icon">読</span><span><b>Estudiar primero</b><small>Recorre todos los símbolos</small></span><span class="arrow">→</span>
+                </button>
+                <button id="start-quiz" class="secondary-action">
+                  <span class="action-icon">試</span><span><b>Ir al desafío</b><small>Practica lo aprendido</small></span><span class="arrow">→</span>
+                </button>
+              </div>
             </div>
-            <button id="start-lesson" type="button">Estudiar sección 1 <span>→</span></button>
-          </div>
+          </article>
+
+          <article class="main-menu" data-menu="vocabulary">
+            <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="vocabulary-menu-panel">
+              <span class="menu-number">02</span>
+              <span><b>Vocabulario</b><small>Palabras organizadas por lección</small></span>
+              <span class="menu-symbol" aria-hidden="true">語</span>
+              <span class="menu-chevron" aria-hidden="true">↓</span>
+            </button>
+            <div id="vocabulary-menu-panel" class="menu-panel" hidden>
+              <article class="lesson-menu-card">
+                <div><span class="lesson-kicker">LECCIÓN 1</span><b>Vocabulario inicial</b><small><span id="menu-vocabulary-total">0</span> términos, incluidos los números</small></div>
+                <div class="lesson-menu-actions">
+                  <button id="start-lesson-vocabulary" type="button">Estudiar <span>→</span></button>
+                  <button id="start-lesson-vocabulary-quiz" type="button">Desafío</button>
+                </div>
+              </article>
+              <article class="lesson-menu-card unavailable" aria-disabled="true">
+                <div><span class="lesson-kicker">LECCIÓN 2</span><b>Próximamente</b></div>
+              </article>
+            </div>
+          </article>
+
+          <article class="main-menu" data-menu="grammar">
+            <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="grammar-menu-panel">
+              <span class="menu-number">03</span>
+              <span><b>Gramática</b><small>Conceptos organizados por lección</small></span>
+              <span class="menu-symbol" aria-hidden="true">文</span>
+              <span class="menu-chevron" aria-hidden="true">↓</span>
+            </button>
+            <div id="grammar-menu-panel" class="menu-panel" hidden>
+              <article class="lesson-menu-card">
+                <div><span class="lesson-kicker">LECCIÓN 1</span><b>Primeras estructuras</b><small>Explicaciones, ejemplos y práctica</small></div>
+                <div class="lesson-menu-actions">
+                  <button id="start-lesson-grammar" type="button">Estudiar <span>→</span></button>
+                  <button id="start-lesson-grammar-quiz" type="button">Desafío</button>
+                </div>
+              </article>
+              <article class="lesson-menu-card unavailable" aria-disabled="true">
+                <div><span class="lesson-kicker">LECCIÓN 2</span><b>Próximamente</b></div>
+              </article>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -132,93 +167,29 @@
         </div>
       </section>
 
-      <section id="numbers-study" class="screen numbers-screen">
-        <nav class="session-nav">
-          <button class="back-button" aria-label="Volver al inicio">←</button>
-          <div><span class="mode-title">RUTA DE ESTUDIO</span><strong>NÚMEROS JAPONESES</strong></div>
-          <button id="numbers-start-quiz" class="nav-cta" type="button">Ponerte a prueba <span>→</span></button>
-        </nav>
-        <header class="numbers-hero">
-          <div>
-            <p class="eyebrow">数字 · すうじ</p>
-            <h2>Cuenta sin<br />memorizarlo todo.</h2>
-          </div>
-          <p>Aprende primero las piezas del 0 al 10. Después solo tendrás que combinarlas para construir decenas, centenas y millares.</p>
-        </header>
-        <div class="number-rules" id="number-rules"></div>
-        <div class="numbers-workspace">
-          <aside>
-            <span class="numbers-section-label">ELIGE UN GRUPO</span>
-            <div id="number-groups" class="number-groups">
-              <button class="active" type="button" data-group="basic">0–10</button>
-              <button type="button" data-group="teens">11–20</button>
-              <button type="button" data-group="tens">Decenas</button>
-              <button type="button" data-group="large">Grandes</button>
-            </div>
-            <p id="number-group-tip"></p>
-          </aside>
-          <div>
-            <div id="number-grid" class="number-grid"></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="numbers-quiz" class="screen practice-screen">
-        <nav class="session-nav">
-          <button id="numbers-quiz-back" class="back-button" aria-label="Volver a estudiar números">←</button>
-          <div><span class="mode-title">NÚMEROS</span><strong>TEST RÁPIDO</strong></div>
-          <div class="score-box"><span>ACIERTOS</span><b id="numbers-score">0 / 10</b></div>
-        </nav>
-        <div class="progress-wrap">
-          <div class="progress-meta"><span>RECONOCIMIENTO</span><b id="numbers-round">1 / 10</b></div>
-          <div class="progress-track"><div id="numbers-progress" class="progress-fill"></div></div>
-        </div>
-        <div class="lesson-question-stage">
-          <p id="numbers-prompt" class="lesson-prompt"></p>
-          <div id="numbers-options" class="lesson-options"></div>
-          <div id="numbers-feedback" class="lesson-feedback" aria-live="polite"></div>
-          <button id="numbers-next" class="primary-action lesson-next" type="button" hidden>Siguiente <span>→</span></button>
-        </div>
-      </section>
-
-      <section id="numbers-results" class="screen results-screen">
-        <div class="results-seal">数</div>
-        <p class="eyebrow">RONDA COMPLETADA</p>
-        <h2 id="numbers-result-heading">¡Buen trabajo!</h2>
-        <p id="numbers-result-copy">Sigue combinando las piezas y los números se volverán automáticos.</p>
-        <div class="result-score"><span>RESPUESTAS CORRECTAS</span><b id="numbers-final-score">0</b><small>/ 10</small></div>
-        <div class="result-actions">
-          <button id="retry-numbers" class="primary-action" type="button"><span>Otra ronda</span><span>↻</span></button>
-          <button id="review-numbers" class="secondary-action" type="button">Repasar números</button>
-        </div>
-      </section>
-
       <section id="lesson-study" class="screen lesson-screen">
         <nav class="session-nav">
           <button class="back-button" aria-label="Volver al inicio">←</button>
-          <div><span class="mode-title">LECCIÓN 1</span><strong>ESTUDIAR CONCEPTOS</strong></div>
-          <div class="lesson-nav-actions">
-            <button id="lesson-vocab-quiz" class="nav-cta" type="button">Test de vocabulario</button>
-            <button id="lesson-to-quiz" class="nav-cta" type="button">Test de conceptos <span>→</span></button>
-          </div>
+          <div><span class="mode-title">LECCIÓN 1</span><strong id="lesson-study-title">VOCABULARIO</strong></div>
+          <button id="lesson-active-quiz" class="nav-cta" type="button">Ir al desafío <span>→</span></button>
         </nav>
         <header class="lesson-hero">
           <div>
-            <p class="eyebrow">LECCIÓN 1 · NIVEL INICIAL</p>
-            <h2>La base para<br />presentarte.</h2>
+            <p id="lesson-hero-kicker" class="eyebrow">VOCABULARIO · LECCIÓN 1</p>
+            <h2 id="lesson-hero-title">Tus primeras<br />palabras.</h2>
           </div>
-          <p>Repasa cada bloque y sus ejemplos. Cuando estés listo, practica con preguntas que cambian en cada ronda.</p>
+          <p id="lesson-hero-copy">Estudia la lista completa, busca cualquier término y escucha su pronunciación antes de practicar.</p>
         </header>
-        <section class="section-vocabulary" aria-labelledby="section-vocabulary-title">
+        <section id="vocabulary-study-section" class="section-vocabulary" aria-labelledby="section-vocabulary-title">
           <div class="section-vocabulary-heading">
             <div>
               <span class="lesson-kicker">VOCABULARIO · SECCIÓN COMPLETA</span>
               <h3 id="section-vocabulary-title">Todas las palabras de la lección</h3>
               <p><span id="vocabulary-total">0</span> términos · pulsa una tarjeta para escucharla</p>
             </div>
-            <button id="toggle-vocabulary" type="button" aria-expanded="false">Ver vocabulario <span>↓</span></button>
+            <button id="toggle-vocabulary" type="button" aria-expanded="true">Ocultar vocabulario <span>↑</span></button>
           </div>
-          <div id="section-vocabulary-content" hidden>
+          <div id="section-vocabulary-content">
             <div class="vocabulary-tools">
               <label for="vocabulary-search">BUSCAR</label>
               <input id="vocabulary-search" type="search" placeholder="Japonés, romaji o español" autocomplete="off" />
@@ -228,31 +199,32 @@
             <p id="vocabulary-empty" class="vocabulary-empty" hidden>No hay palabras que coincidan.</p>
           </div>
         </section>
-        <div class="lesson-toolbar">
-          <div>
-            <span>RUTA DE ESTUDIO</span>
-            <b id="lesson-study-progress">0 de 8 temas explorados</b>
+        <section id="grammar-study-section" hidden>
+          <div class="lesson-toolbar">
+            <div>
+              <span>RUTA DE ESTUDIO</span>
+              <b id="lesson-study-progress">0 de 8 temas explorados</b>
+            </div>
+            <div class="lesson-filter" role="group" aria-label="Filtrar temas">
+              <button class="active" type="button" data-filter="Todos">Todos</button>
+              <button type="button" data-filter="Gramática">Gramática</button>
+              <button type="button" data-filter="Conversación">Conversación</button>
+              <button type="button" data-filter="Números">Números</button>
+            </div>
           </div>
-          <div class="lesson-filter" role="group" aria-label="Filtrar temas">
-            <button class="active" type="button" data-filter="Todos">Todos</button>
-            <button type="button" data-filter="Gramática">Gramática</button>
-            <button type="button" data-filter="Conversación">Conversación</button>
-            <button type="button" data-filter="Números">Números</button>
+          <div id="concept-grid" class="concept-grid"></div>
+          <div class="lesson-start-row">
+            <p><b>¿Todo claro?</b><span>Practica con preguntas que cambian en cada ronda</span></p>
+            <div class="lesson-bottom-actions">
+              <button id="lesson-to-quiz-bottom" class="primary-action" type="button">Ir al desafío <span>→</span></button>
+            </div>
           </div>
-        </div>
-        <div id="concept-grid" class="concept-grid"></div>
-        <div class="lesson-start-row">
-          <p><b>¿Todo claro?</b><span>Elige conceptos o todo el vocabulario</span></p>
-          <div class="lesson-bottom-actions">
-            <button id="lesson-vocab-quiz-bottom" class="secondary-action" type="button">Todo el vocabulario</button>
-            <button id="lesson-to-quiz-bottom" class="primary-action" type="button">10 conceptos <span>→</span></button>
-          </div>
-        </div>
+        </section>
       </section>
 
       <section id="lesson-quiz" class="screen practice-screen">
         <nav class="session-nav">
-          <button id="lesson-quiz-back" class="back-button" aria-label="Volver a los conceptos">←</button>
+          <button id="lesson-quiz-back" class="back-button" aria-label="Volver a estudiar la lección">←</button>
           <div><span class="mode-title">LECCIÓN 1</span><strong>PRÁCTICA</strong></div>
           <div class="score-box"><span>ACIERTOS</span><b id="lesson-score">0 / 10</b></div>
         </nav>
@@ -276,7 +248,7 @@
         <div class="result-score"><span>RESPUESTAS CORRECTAS</span><b id="lesson-final-score">8</b><small>/ <span id="lesson-final-total">10</span></small></div>
         <div class="result-actions">
           <button id="retry-lesson" class="primary-action" type="button"><span>Otra ronda</span><span>↻</span></button>
-          <button id="review-lesson" class="secondary-action" type="button">Repasar conceptos</button>
+          <button id="review-lesson" class="secondary-action" type="button">Repasar la lección</button>
         </div>
       </section>
 
@@ -294,7 +266,6 @@
     </main>
 
     <footer><span>毎日少しずつ</span><p>Un poco cada día.</p><span>がんばって！</span></footer>
-    <script src="numbers-data.js"></script>
     <script src="lesson-vocabulary.js"></script>
     <script src="lesson-data.js"></script>
     <script src="learning-utils.js"></script>

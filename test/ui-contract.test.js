@@ -12,17 +12,31 @@ test('el HTML no contiene IDs duplicados', () => {
   assert.equal(new Set(ids).size, ids.length);
 });
 
+test('todos los selectores de ID usados por la aplicación existen en el HTML', () => {
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  const usedIds = [...app.matchAll(/\$\('#([^']+)'\)/g)].map(match => match[1]);
+  usedIds.forEach(id => assert.match(html, new RegExp(`id="${id}"`), `falta #${id}`));
+});
+
 test('los scripts de datos y utilidades cargan antes que la aplicación', () => {
-  const order = ['numbers-data.js', 'lesson-vocabulary.js', 'lesson-data.js', 'learning-utils.js', 'app.js'];
+  const order = ['lesson-vocabulary.js', 'lesson-data.js', 'learning-utils.js', 'app.js'];
   const positions = order.map(file => html.indexOf(`src="${file}"`));
   positions.forEach(position => assert.ok(position >= 0));
   assert.deepEqual([...positions].sort((a, b) => a - b), positions);
 });
 
 test('la interfaz conserva los controles del vocabulario completo', () => {
-  ['toggle-vocabulary', 'vocabulary-search', 'study-all-vocabulary', 'lesson-vocab-quiz'].forEach(id =>
+  ['toggle-vocabulary', 'vocabulary-search', 'study-all-vocabulary', 'lesson-active-quiz'].forEach(id =>
     assert.match(html, new RegExp(`id="${id}"`))
   );
+});
+
+test('la portada expone solo las tres rutas principales y anida sus accesos', () => {
+  ['writing', 'vocabulary', 'grammar'].forEach(menu => assert.match(html, new RegExp(`data-menu="${menu}"`)));
+  ['start-study', 'start-quiz', 'start-lesson-vocabulary', 'start-lesson-vocabulary-quiz', 'start-lesson-grammar', 'start-lesson-grammar-quiz'].forEach(id =>
+    assert.match(html, new RegExp(`id="${id}"`))
+  );
+  assert.doesNotMatch(html, /id="numbers-(?:study|quiz|results)"|id="start-numbers"|numbers-data\.js/);
 });
 
 test('existen protecciones específicas para iPhone', () => {

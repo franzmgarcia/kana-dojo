@@ -67,27 +67,12 @@ Requisitos:
 Aunque el archivo pueda agrupar términos internamente para facilitar la edición,
 la interfaz y el examen los tratan como vocabulario único de toda la sección.
 
-## Número japonés
-
-```js
-{
-  value: 300,
-  kana: 'さんびゃく',
-  romaji: 'sanbyaku',
-  alt: 'Lectura irregular'
-}
-```
-
-`alt` es opcional. `value` debe ser único. Si se añade un grupo visible nuevo,
-sus valores deben existir en `japaneseNumbers`.
-
 ## Funciones puras
 
 `learning-utils.js` expone:
 
 - `shuffled(items, random?)`;
-- `buildVocabularyQuestions(vocabulary, random?)`;
-- `buildNumberQuestions(numbers, limit?, random?)`.
+- `buildVocabularyQuestions(vocabulary, random?)`.
 
 El parámetro opcional `random` permite tests deterministas. Estas funciones no
 deben consultar el DOM ni modificar los objetos recibidos.

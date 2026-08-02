@@ -24,7 +24,6 @@ No es necesario ejecutar `npm install`: los tests usan `node:test`.
 - `learning-utils.js`: funciones puras para construir y mezclar preguntas.
 - `lesson-data.js`: conceptos y banco de preguntas de la lección.
 - `lesson-vocabulary.js`: vocabulario completo de la Sección 1.
-- `numbers-data.js`: números, lecturas y reglas de composición.
 - `test/`: pruebas de datos, preguntas y contrato de interfaz.
 
 ## Reglas de implementación
@@ -36,8 +35,8 @@ No es necesario ejecutar `npm install`: los tests usan `node:test`.
 5. No cambies un `id` del HTML sin actualizar sus selectores y las pruebas.
 6. El test de vocabulario debe preguntar todos los términos exactamente una vez.
 7. El test de conceptos de la lección sí está limitado a 10 preguntas.
-8. Conserva la navegación especial de `#lesson-quiz-back` y
-   `#numbers-quiz-back`; no deben recibir también el manejador genérico.
+8. Conserva la navegación especial de `#lesson-quiz-back`; debe volver al modo
+   de estudio asociado al test y no recibir también el manejador genérico.
 9. En móvil, evita columnas con `1fr` cuando el contenido japonés pueda forzar
    el ancho. Usa `minmax(0, 1fr)` y `min-width: 0`.
 10. Los inputs móviles deben conservar un tamaño de al menos 16 px para evitar

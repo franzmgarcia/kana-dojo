@@ -48,10 +48,11 @@ Los tests no sustituyen la revisión visual. Para cambios de interfaz:
 1. Inicia `python3 -m http.server 8000`.
 2. Abre la aplicación en escritorio.
 3. Repite el flujo a 390 × 844 px.
-4. Abre y cierra el vocabulario.
-5. Busca una palabra japonesa y otra española.
-6. Inicia el test, responde una pregunta y vuelve a estudiar.
-7. Comprueba que no exista desplazamiento horizontal.
+4. Abre cada menú principal y verifica que los demás se cierren.
+5. Entra a estudiar y al desafío desde Escritura, Vocabulario y Gramática.
+6. Busca una palabra japonesa y otra española.
+7. Inicia el test, responde una pregunta y vuelve al modo de estudio correcto.
+8. Comprueba que no exista desplazamiento horizontal.
 
 ## Definición de terminado
 

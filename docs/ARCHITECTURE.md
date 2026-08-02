@@ -8,7 +8,6 @@ consiste en activar una y ocultar las demás.
 
 ```text
 index.html
- ├─ numbers-data.js
  ├─ lesson-vocabulary.js
  ├─ lesson-data.js
  ├─ learning-utils.js
@@ -25,38 +24,30 @@ añade únicamente a la pantalla solicitada.
 
 | ID | Responsabilidad |
 | --- | --- |
-| `home` | Entrada a kana, números y la lección |
+| `home` | Menús anidados de Escritura, Vocabulario y Gramática |
 | `study` | Tarjetas de hiragana o katakana |
 | `quiz` | Test escrito de kana |
-| `numbers-study` | Reglas y tarjetas numéricas |
-| `numbers-quiz` | Test de números |
-| `numbers-results` | Resultado del test numérico |
-| `lesson-study` | Vocabulario completo y conceptos |
+| `lesson-study` | Vocabulario o gramática, según la ruta elegida |
 | `lesson-quiz` | Test de conceptos o vocabulario |
 | `lesson-results` | Resultado del test de la lección |
 | `results` | Resultado del test de kana |
 
 ## Flujos principales
 
-### Kana
+### Escritura
 
-`start-study` muestra las tarjetas. El usuario puede seleccionar kana y generar
-un test personalizado, o iniciar una ronda aleatoria de 10 elementos.
+El submenú permite seleccionar hiragana o katakana y después estudiar o iniciar
+el desafío. Kanji aparece como próxima ampliación, sin alterar los flujos kana.
 
-### Números
+### Vocabulario
 
-`numbers-data.js` alimenta las tarjetas. `LearningUtils.buildNumberQuestions`
-crea una ronda de 10 preguntas alternando japonés→cifra y cifra→japonés.
+Cada lección ofrece estudio y desafío. La Lección 1 consume
+`lesson-vocabulary.js`, incluidos sus números, y el test pregunta cada término.
 
-### Lección 1
+### Gramática
 
-La pantalla combina dos recursos independientes:
-
-- conceptos extensibles procedentes de `lesson-data.js`;
-- un único vocabulario de sección procedente de `lesson-vocabulary.js`.
-
-El test de conceptos elige 10 preguntas del banco. El test de vocabulario usa
-`LearningUtils.buildVocabularyQuestions` y genera una pregunta por cada término.
+Cada lección ofrece estudio y desafío. La Lección 1 presenta conceptos
+extensibles de `lesson-data.js`; su test elige 10 preguntas del banco.
 
 ## Estado
 
@@ -64,8 +55,8 @@ El estado vive en variables de módulo global dentro de `app.js`. Cada dominio
 tiene su propio índice, puntuación y bandera de respuesta:
 
 - kana: `quizIndex`, `score`, `lives`, `locked`;
-- números: `numberIndex`, `numberCorrect`, `numberAnswered`;
-- lección: `lessonIndex`, `lessonCorrect`, `lessonAnswered`, `lessonQuizMode`.
+- lección: `lessonIndex`, `lessonCorrect`, `lessonAnswered`, `lessonQuizMode` y
+  `lessonStudyMode`.
 
 No hay persistencia entre recargas. Si se añade `localStorage`, debe ser
 progresivo: la aplicación debe seguir funcionando cuando no esté disponible.

@@ -56,9 +56,11 @@ const MAX_CUSTOM_KANA = 55;
 let quizMode = 'all';
 let japaneseVoice = null;
 let lessonQuestions = [], lessonIndex = 0, lessonCorrect = 0, lessonAnswered = false, lessonQuizMode = 'concepts';
+let lessonStudyMode = 'vocabulary';
 const exploredLesson = new Set();
 let lessonFilter = 'Todos';
-let numberGroup = 'basic', numberQuestions = [], numberIndex = 0, numberCorrect = 0, numberAnswered = false;
+
+$('#menu-vocabulary-total').textContent = lessonSectionVocabulary.length;
 
 function loadJapaneseVoice() {
   if (!('speechSynthesis' in window)) return;
@@ -85,11 +87,22 @@ function show(id) {
   window.scrollTo({ top:0, behavior:'smooth' });
 }
 function scriptName() { return script === 'hiragana' ? 'HIRAGANA' : 'KATAKANA'; }
-document.querySelectorAll('.script-card').forEach(card => card.addEventListener('click', () => {
+document.querySelectorAll('.script-card:not(:disabled)').forEach(card => card.addEventListener('click', () => {
   script = card.dataset.script;
-  document.querySelectorAll('.script-card').forEach(c => { const selected = c === card; c.classList.toggle('selected', selected); c.setAttribute('aria-checked', selected); });
+  document.querySelectorAll('.script-card:not(:disabled)').forEach(c => { const selected = c === card; c.classList.toggle('selected', selected); c.setAttribute('aria-checked', selected); });
 }));
-document.querySelectorAll('.back-button:not(#lesson-quiz-back):not(#numbers-quiz-back)').forEach(button =>
+document.querySelectorAll('.menu-trigger').forEach(button => button.addEventListener('click', () => {
+  const currentMenu = button.closest('.main-menu');
+  const willOpen = !currentMenu.classList.contains('open');
+  document.querySelectorAll('.main-menu').forEach(menu => {
+    const open = menu === currentMenu && willOpen;
+    menu.classList.toggle('open', open);
+    menu.querySelector('.menu-trigger').setAttribute('aria-expanded', open);
+    menu.querySelector('.menu-chevron').textContent = open ? '↑' : '↓';
+    menu.querySelector('.menu-panel').hidden = !open;
+  });
+}));
+document.querySelectorAll('.back-button:not(#lesson-quiz-back)').forEach(button =>
   button.addEventListener('click', () => show('home'))
 );
 
@@ -174,17 +187,6 @@ $('#answer-form').addEventListener('submit', event => {
 $('#retry-quiz').addEventListener('click', () => startQuiz(quizMode)); $('#back-home').addEventListener('click', () => show('home'));
 document.addEventListener('keydown', event => { if (!$('#study').classList.contains('active')) return; if (event.key === 'ArrowRight') moveStudy(1); if (event.key === 'ArrowLeft') moveStudy(-1); });
 
-const numberGroups = {
-  basic: { values: [0,1,2,3,4,5,6,7,8,9,10], tip: 'Estas once piezas son la base. Prioriza la lectura principal y reconoce las alternativas de 4, 7 y 9.' },
-  teens: { values: [11,12,13,14,15,16,17,18,19,20], tip: 'Del 11 al 19: じゅう (10) + unidad. El 20 comienza una nueva decena: にじゅう.' },
-  tens: { values: [10,20,30,40,50,60,70,80,90,100], tip: 'Para cada decena, coloca el número antes de じゅう: さんじゅう es 3 × 10.' },
-  large: { values: [100,300,600,800,1000,10000], tip: 'Atención a 300, 600 y 800: su pronunciación cambia. まん introduce la unidad de diez mil.' }
-};
-
-function numberItemsFor(group = numberGroup) {
-  return numberGroups[group].values.map(value => japaneseNumbers.find(number => number.value === value)).filter(Boolean);
-}
-
 function speakJapanese(text) {
   if (!('speechSynthesis' in window)) return;
   const utterance = new SpeechSynthesisUtterance(text);
@@ -192,104 +194,6 @@ function speakJapanese(text) {
   if (japaneseVoice) utterance.voice = japaneseVoice;
   speechSynthesis.cancel(); speechSynthesis.speak(utterance);
 }
-
-function renderNumberRules() {
-  $('#number-rules').innerHTML = numberRules.map(rule => `
-    <article><span>${rule.formula}</span><b>${rule.example}</b><small lang="ja">${rule.jp}</small></article>
-  `).join('');
-}
-
-function renderNumberGrid() {
-  $('#number-group-tip').textContent = numberGroups[numberGroup].tip;
-  $('#number-grid').innerHTML = numberItemsFor().map(number => `
-    <button class="number-card" type="button" data-speak="${number.kana}" aria-label="${number.value}, ${number.kana}">
-      <span>${number.value.toLocaleString('es-ES')}</span>
-      <b lang="ja">${number.kana}</b>
-      <small>${number.romaji}</small>
-      ${number.alt ? `<em>${number.alt}</em>` : ''}
-      <i aria-hidden="true">◖))</i>
-    </button>
-  `).join('');
-  document.querySelectorAll('.number-card').forEach(card => card.addEventListener('click', () => speakJapanese(card.dataset.speak)));
-}
-
-function startNumbersStudy() {
-  renderNumberRules();
-  renderNumberGrid();
-  show('numbers-study');
-}
-
-document.querySelectorAll('#number-groups button').forEach(button => button.addEventListener('click', () => {
-  numberGroup = button.dataset.group;
-  document.querySelectorAll('#number-groups button').forEach(item => item.classList.toggle('active', item === button));
-  renderNumberGrid();
-}));
-
-function buildNumberQuestions() {
-  return LearningUtils.buildNumberQuestions(japaneseNumbers);
-}
-
-function startNumbersQuiz() {
-  numberQuestions = buildNumberQuestions();
-  numberIndex = 0; numberCorrect = 0;
-  renderNumberQuestion();
-  show('numbers-quiz');
-}
-
-function renderNumberQuestion() {
-  const question = numberQuestions[numberIndex];
-  numberAnswered = false;
-  $('#numbers-round').textContent = `${numberIndex + 1} / ${numberQuestions.length}`;
-  $('#numbers-score').textContent = `${numberCorrect} / ${numberQuestions.length}`;
-  $('#numbers-progress').style.width = `${(numberIndex + 1) / numberQuestions.length * 100}%`;
-  $('#numbers-prompt').textContent = question.prompt;
-  $('#numbers-feedback').textContent = '';
-  $('#numbers-next').hidden = true;
-  $('#numbers-options').innerHTML = question.options.map((option, index) =>
-    `<button class="lesson-option" type="button" data-answer="${index}">${option}</button>`
-  ).join('');
-  document.querySelectorAll('#numbers-options .lesson-option').forEach(button => button.addEventListener('click', answerNumberQuestion));
-}
-
-function answerNumberQuestion(event) {
-  if (numberAnswered) return;
-  numberAnswered = true;
-  const question = numberQuestions[numberIndex];
-  const chosen = Number(event.currentTarget.dataset.answer);
-  const correct = chosen === question.answer;
-  if (correct) numberCorrect++;
-  document.querySelectorAll('#numbers-options .lesson-option').forEach((button, index) => {
-    button.disabled = true;
-    if (index === question.answer) button.classList.add('correct');
-    if (index === chosen && !correct) button.classList.add('wrong');
-  });
-  $('#numbers-score').textContent = `${numberCorrect} / ${numberQuestions.length}`;
-  $('#numbers-feedback').innerHTML = `<b>${correct ? '✓ Correcto.' : '✕ Casi.'}</b> ${question.why}`;
-  $('#numbers-next').textContent = numberIndex === numberQuestions.length - 1 ? 'Ver resultado →' : 'Siguiente →';
-  $('#numbers-next').hidden = false;
-}
-
-function finishNumbersQuiz() {
-  $('#numbers-final-score').textContent = numberCorrect;
-  const rate = numberCorrect / numberQuestions.length;
-  $('#numbers-result-heading').textContent = rate >= .8 ? '¡Los tienes!' : rate >= .5 ? '¡Ya toman forma!' : 'Volvamos a las piezas';
-  $('#numbers-result-copy').textContent = rate >= .8
-    ? 'Reconoces las lecturas principales con seguridad.'
-    : 'Repasa las tarjetas por grupos y vuelve a probar con una ronda nueva.';
-  show('numbers-results');
-}
-
-$('#start-numbers').addEventListener('click', startNumbersStudy);
-$('#numbers-start-quiz').addEventListener('click', startNumbersQuiz);
-$('#numbers-quiz-back').addEventListener('click', startNumbersStudy);
-$('#numbers-next').addEventListener('click', () => {
-  if (!numberAnswered) return;
-  numberIndex++;
-  if (numberIndex >= numberQuestions.length) finishNumbersQuiz();
-  else renderNumberQuestion();
-});
-$('#retry-numbers').addEventListener('click', startNumbersQuiz);
-$('#review-numbers').addEventListener('click', startNumbersStudy);
 
 function renderLessonConcepts() {
   const visible = lessonConcepts.filter(concept => lessonFilter === 'Todos' || concept.label === lessonFilter);
@@ -392,9 +296,19 @@ document.querySelectorAll('.lesson-filter button').forEach(button => button.addE
   renderLessonConcepts();
 }));
 
-function startLessonStudy() {
-  renderLessonConcepts();
-  renderSectionVocabulary($('#vocabulary-search').value);
+function startLessonStudy(mode = lessonStudyMode) {
+  lessonStudyMode = mode;
+  const vocabularyMode = mode === 'vocabulary';
+  $('#vocabulary-study-section').hidden = !vocabularyMode;
+  $('#grammar-study-section').hidden = vocabularyMode;
+  $('#lesson-study-title').textContent = vocabularyMode ? 'VOCABULARIO' : 'GRAMÁTICA';
+  $('#lesson-hero-kicker').textContent = vocabularyMode ? 'VOCABULARIO · LECCIÓN 1' : 'GRAMÁTICA · LECCIÓN 1';
+  $('#lesson-hero-title').innerHTML = vocabularyMode ? 'Tus primeras<br />palabras.' : 'La base para<br />presentarte.';
+  $('#lesson-hero-copy').textContent = vocabularyMode
+    ? 'Estudia la lista completa, busca cualquier término y escucha su pronunciación antes de practicar.'
+    : 'Repasa cada concepto con explicaciones, ejemplos y ejercicios breves antes de practicar.';
+  if (vocabularyMode) renderSectionVocabulary($('#vocabulary-search').value);
+  else renderLessonConcepts();
   show('lesson-study');
 }
 
@@ -475,12 +389,13 @@ $('#toggle-vocabulary').addEventListener('click', event => {
 });
 $('#vocabulary-search').addEventListener('input', event => renderSectionVocabulary(event.target.value));
 $('#study-all-vocabulary').addEventListener('click', startLessonVocabularyQuiz);
-$('#start-lesson').addEventListener('click', startLessonStudy);
-$('#lesson-to-quiz').addEventListener('click', startLessonQuiz);
+$('#start-lesson-vocabulary').addEventListener('click', () => startLessonStudy('vocabulary'));
+$('#start-lesson-vocabulary-quiz').addEventListener('click', startLessonVocabularyQuiz);
+$('#start-lesson-grammar').addEventListener('click', () => startLessonStudy('grammar'));
+$('#start-lesson-grammar-quiz').addEventListener('click', startLessonQuiz);
+$('#lesson-active-quiz').addEventListener('click', () => lessonStudyMode === 'vocabulary' ? startLessonVocabularyQuiz() : startLessonQuiz());
 $('#lesson-to-quiz-bottom').addEventListener('click', startLessonQuiz);
-$('#lesson-vocab-quiz').addEventListener('click', startLessonVocabularyQuiz);
-$('#lesson-vocab-quiz-bottom').addEventListener('click', startLessonVocabularyQuiz);
-$('#lesson-quiz-back').addEventListener('click', startLessonStudy);
+$('#lesson-quiz-back').addEventListener('click', () => startLessonStudy(lessonQuizMode === 'vocabulary' ? 'vocabulary' : 'grammar'));
 $('#lesson-next').addEventListener('click', () => {
   if (!lessonAnswered) return;
   lessonIndex++;
@@ -488,4 +403,4 @@ $('#lesson-next').addEventListener('click', () => {
   else renderLessonQuestion();
 });
 $('#retry-lesson').addEventListener('click', () => lessonQuizMode === 'vocabulary' ? startLessonVocabularyQuiz() : startLessonQuiz());
-$('#review-lesson').addEventListener('click', startLessonStudy);
+$('#review-lesson').addEventListener('click', () => startLessonStudy(lessonQuizMode === 'vocabulary' ? 'vocabulary' : 'grammar'));

@@ -1,8 +1,7 @@
 # Kana Dojo
 
-Juego web para estudiar hiragana, katakana y números japoneses, con una ruta de
-estudio interactiva y preguntas de práctica para una primera lección de
-gramática y conversación.
+Juego web para estudiar japonés mediante tres rutas principales: Escritura,
+Vocabulario y Gramática. Cada ruta anida sus lecciones y modos de estudio.
 
 El contenido didáctico de la lección vive en `lesson-data.js`; `app.js` conserva la
 lógica de interfaz, navegación y evaluación. Cada tema ofrece explicación,
@@ -12,8 +11,8 @@ El vocabulario completo de la Sección 1 está centralizado en
 `lesson-vocabulary.js`. Se presenta como un único listado consultable y su test
 pregunta todos los términos, sin el límite de diez del test de conceptos.
 
-La sección independiente de números utiliza `numbers-data.js` e incluye reglas
-de composición, tarjetas con pronunciación y un test de reconocimiento.
+Los números forman parte del vocabulario de la Lección 1; no existe una ruta
+independiente para ellos.
 
 ## Ejecutar en localhost
 

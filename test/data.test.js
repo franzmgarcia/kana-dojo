@@ -15,13 +15,16 @@ function readData(file, expression) {
 
 test('el vocabulario de la sección es completo y no tiene entradas duplicadas', () => {
   const vocabulary = readData('lesson-vocabulary.js', 'lessonSectionVocabulary');
-  assert.equal(vocabulary.length, 63);
+  assert.equal(vocabulary.length, 146);
   assert.equal(new Set(vocabulary.map(word => word.jp)).size, vocabulary.length);
   vocabulary.forEach(word => {
     assert.ok(word.jp);
     assert.ok(word.reading);
     assert.ok(word.es);
   });
+  ['おはようございます', 'ひゃく', 'だいがくせい', 'フィリピン', 'べんごし', 'じゅうにじ', 'さんじゅっぷん／さんじっぷん'].forEach(jp =>
+    assert.ok(vocabulary.some(word => word.jp === jp), `falta el término ${jp}`)
+  );
 });
 
 test('los ocho conceptos de la lección contienen material de estudio', () => {
@@ -35,13 +38,4 @@ test('los ocho conceptos de la lección contienen material de estudio', () => {
     assert.ok(concept.drill.prompt);
     assert.ok(concept.drill.answer);
   });
-});
-
-test('los grupos numéricos solo referencian números existentes', () => {
-  const numbers = readData('numbers-data.js', 'japaneseNumbers');
-  const values = new Set(numbers.map(number => number.value));
-  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 50, 100, 1000, 10000].forEach(value =>
-    assert.ok(values.has(value), `falta el número ${value}`)
-  );
-  assert.equal(values.size, numbers.length);
 });
